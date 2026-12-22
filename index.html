@@ -1,8 +1,12 @@
 <!doctype html>
-<html lang="fi">
+<html lang="fi" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nummelan historiakartta</title>
+<meta name="theme-color" content="#161c22" id="themeColor">
+<script>
+try{if(localStorage.getItem('nummela-historia-theme')==='light')document.documentElement.dataset.theme='light'}catch{}
+</script>
 <style>
 /* required styles */
 
@@ -696,8 +700,7 @@ button.primary{background:var(--accent);color:white}button:disabled{opacity:.55;
 .history-marker{display:flex!important;align-items:center;justify-content:center;cursor:pointer!important;background:transparent!important;border:none!important}
 .history-dot{width:23px;height:23px;border:3px solid white;border-radius:50%;background:#dc602c;box-shadow:0 0 0 1px #a73d0d,0 2px 7px #0005;color:white;display:flex;align-items:center;justify-content:center;font:700 11px system-ui}
 .history-marker:hover .history-dot,.history-marker:focus .history-dot{background:#aa3206;transform:scale(1.13)}
-.history-dot.multi{width:28px;height:28px}
-.history-dot.approx,.legend i.approx{background:#fffaf4;border:3px solid #dc602c;color:#aa3206;box-shadow:0 0 0 1px #fff,0 1px 5px #0005}.history-dot.mixed{background:linear-gradient(90deg,#dc602c 50%,#fffaf4 50%);border:3px solid #dc602c;color:#172b3a;text-shadow:0 0 2px white}.history-marker:hover .history-dot.approx{background:#ffe5cb}
+
 .you{background:#2878ee;border:3px solid white;border-radius:50%;width:20px;height:20px;box-shadow:0 0 0 7px #2878ee33,0 1px 5px #0005}
 .leaflet-popup-content{min-width:200px;max-width:250px;max-height:320px;overflow:auto}.leaflet-popup-content a{display:block;font-weight:600;margin:6px 0;overflow-wrap:anywhere}
 .popup-address{font-size:15px;font-weight:750;margin:0 0 6px}.popup-title{margin:5px 0;color:#45535d}.popup-note{font-size:11px;color:#586873;margin-top:8px}
@@ -780,10 +783,47 @@ header{height:auto;min-height:64px;flex-shrink:0;padding:12px 20px}
 .menu-zoom{display:flex;gap:6px}
 #mapTools #menuPanel .menu-zoom button{font-size:22px;line-height:1;text-align:center;flex:1}
 
+
+/* Theme and link-count marker legend. */
+:root{color-scheme:light;--surface:#fff;--surface-raised:#f6f9fa;--interactive:#e8f1f4;--link:#176b87;--map-bg:#e5e9e9;--orange:#f07832}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#eef2f4;--muted:#a9b5bf;--line:#36434e;--paper:#202830;--bg:#141b21;--surface:#202830;--surface-raised:#29343e;--interactive:#2c3b47;--accent:#489bc4;--link:#9bd5f7;--map-bg:#171e24;--history:#f07832}
+a{color:var(--link)}
+.history-dot{background:var(--orange);border:2px solid #fff;width:23px;height:23px;box-shadow:0 0 0 1px #b74c15,0 2px 6px #0007}
+.history-marker:hover .history-dot,.history-marker:focus .history-dot{background:var(--orange);transform:scale(1.13)}
+.history-dot.multiple,.history-marker:hover .history-dot.multiple,.history-marker:focus .history-dot.multiple{background:#fff;border:5px solid var(--orange);box-shadow:0 0 0 1px #a84b1e,0 2px 6px #0008}
+.legend i{background:var(--orange);border:1.5px solid white;box-shadow:0 0 0 1px #b74c15;width:13px;height:13px}
+.legend i.multiple{background:#fff;border:3.5px solid var(--orange);box-shadow:0 0 0 1px #b74c15}
+.legend i.blue{background:#2878ee;box-shadow:0 0 0 1px #2878ee}
+[data-theme="dark"] header,[data-theme="dark"] aside,[data-theme="dark"] .item,[data-theme="dark"] .legend,[data-theme="dark"] .map-message,[data-theme="dark"] #menuPanel{background:var(--surface);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .item:hover{background:var(--surface-raised);border-color:var(--accent)}
+[data-theme="dark"] input[type=search],[data-theme="dark"] select{background:var(--surface-raised);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] input::placeholder{color:var(--muted)}
+[data-theme="dark"] button,[data-theme="dark"] .link-button{background:var(--interactive);color:var(--ink)}
+[data-theme="dark"] #mapTools #menuToggle{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:0 2px 10px #0008}
+[data-theme="dark"] #mapTools #menuToggle[aria-expanded="true"]{background:#397c9f;color:white;border-color:#589dbf}
+[data-theme="dark"] #mapTools #menuPanel button,[data-theme="dark"] #mapTools #menuPanel select{background:var(--surface-raised);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] #mapTools #menuPanel button:hover{background:var(--interactive)}
+[data-theme="dark"] .menu-label,[data-theme="dark"] .popup-title,[data-theme="dark"] .popup-note,[data-theme="dark"] #locationStatus{color:var(--muted)}
+[data-theme="dark"] #map,[data-theme="dark"] .leaflet-container{background:var(--map-bg)}
+[data-theme="dark"] .leaflet-popup-content-wrapper,[data-theme="dark"] .leaflet-popup-tip,[data-theme="dark"] .leaflet-tooltip{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:0 3px 14px #0008}
+[data-theme="dark"] .leaflet-tooltip-top:before{border-top-color:var(--surface)}
+[data-theme="dark"] .leaflet-tooltip-bottom:before{border-bottom-color:var(--surface)}
+[data-theme="dark"] .leaflet-tooltip-left:before{border-left-color:var(--surface)}
+[data-theme="dark"] .leaflet-tooltip-right:before{border-right-color:var(--surface)}
+[data-theme="dark"] .leaflet-container a,[data-theme="dark"] .leaflet-popup-content a{color:var(--link)}
+[data-theme="dark"] .leaflet-control-attribution{background:rgba(25,33,40,.93);color:var(--muted)}
+[data-theme="dark"] .leaflet-control-attribution a{color:var(--link)}
+[data-theme="dark"] .maplibregl-ctrl-attrib{background:rgba(25,33,40,.93);color:var(--muted)}
+[data-theme="dark"] .maplibregl-ctrl-attrib a{color:var(--link)}
+[data-theme="dark"] .leaflet-popup-close-button{color:var(--ink)!important}
+[data-theme="dark"] .map-error{background:var(--surface);color:#ffc4b7}
+[data-theme="dark"] #manual{background:#3a3121;color:#ffe1a4;border-color:#836a38}
+@media(max-width:760px){.legend{font-size:11px;gap:7px}.legend span{gap:4px}.history-dot{width:22px;height:22px}}
+
 </style>
 </head>
 <body>
-<header><div><h1>Nummelan historiakartta</h1><p>Kylähistorian kohteet osoitteittain</p></div><a target="_blank" rel="noopener noreferrer" href="https://www.nummela.info/home/street/">Talohakemisto ↗</a></header>
+<header><div><h1>Nummelan historiakartta</h1><p>Kylähistorian kohteet osoitteittain</p></div></header>
 <main id="layout" class="layout">
 <aside id="searchPanel" aria-label="Kohdehaku">
  <div class="controls">
@@ -795,7 +835,7 @@ header{height:auto;min-height:64px;flex-shrink:0;padding:12px 20px}
 
  </div>
  <div id="results"></div>
- <div class="note">Napauta oranssia palloa avataksesi historiasivun. Usean kohteen pallosta avautuu valikko. Ontto pallo on arvioitu sijainti, ei varmistettu rakennuspaikka.
+ <div class="note">Napauta oranssia palloa avataksesi historiasivun. Usean kohteen pallosta avautuu valikko. Valkokeskustainen pallo, jossa on paksu oranssi reuna, sisältää useita historiasivulinkkejä.
  <details><summary>Tietolähteet ja sijaintien tarkkuus</summary>
  <p>Osoitteet ja historiasivut: <a href="https://www.nummela.info/home/street/" target="_blank" rel="noopener">Nummela.info / Talot</a>.</p>
  <p>Koordinaatit: Suomen ympäristökeskus (Syke), <a href="https://paikkatiedot.ymparisto.fi/geoserver/ryhti_building/ogc/features/v1/collections/open_address" target="_blank" rel="noopener">Ryhti – rakennusten avoimet osoitetiedot</a> (CC BY 4.0), sekä täydentävä <a href="https://github.com/ubigu/finnish-open-addresses" target="_blank" rel="noopener">Finnish Open Addresses</a> (CC BY 4.0). Osoiteaineisto haettu 21.12.2026. Koordinaatit ovat valmiina tiedostossa, eikä osoitehaku vaadi verkkoyhteyttä.</p>
@@ -812,13 +852,14 @@ header{height:auto;min-height:64px;flex-shrink:0;padding:12px 20px}
   <div id="menuPanel" class="menu-panel" hidden>
    <button id="toggleSearch" aria-controls="searchPanel" aria-expanded="true"><span id="toggleText">Piilota haku</span></button>
    <button id="locate">◎ Oma sijainti</button>
+   <button id="themeToggle" aria-pressed="true">☀ Vaalea tila</button>
    <label for="baseSelect" class="menu-label">Karttapohja</label>
    <select id="baseSelect" aria-label="Karttapohja"><option value="local">Paikalliskartta</option><option value="online">Verkkokartta</option></select>
    <div class="menu-zoom" aria-label="Kartan lähennys ja loitonnus"><button id="zoomOut" aria-label="Loitonna karttaa" title="Loitonna">−</button><button id="zoomIn" aria-label="Lähennä karttaa" title="Lähennä">+</button></div>
   </div>
  </div>
  <div id="locationStatus" class="map-message" role="status"></div>
- <div id="manual" role="status"></div><div class="legend"><span><i></i> Osoite</span><span><i class="approx"></i> Arvio</span><span><i class="blue"></i> Oma sijainti</span></div></div>
+ <div id="manual" role="status"></div><div class="legend"><span><i></i> Osoite</span><span><i class="multiple"></i> Useita linkkejä</span><span><i class="blue"></i> Oma sijainti</span></div></div>
 </main>
 <!-- Leaflet 1.9.4 (BSD-2-Clause)
 BSD 2-Clause License
@@ -897,9 +938,13 @@ const markerFor=new Map();
 function localBasemap(){
  const data=JSON.parse(document.getElementById('localData').textContent);
  const z0=(lat,lon)=>{const s=Math.sin(lat*Math.PI/180);return [(lon+180)/360*256,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256]};
- const styles={
+ const lightStyles={
   urban:['#eeebe5',null],field:['#f0eed9',null],wood:['#dce8d5',null],green:['#e0ebd9',null],
   water:['#b8dbe8','#a6cddc'],building:['#d8cec2','#c9beb0']
+ };
+ const darkStyles={
+  urban:['#252e36',null],field:['#30372e',null],wood:['#233a31',null],green:['#294235',null],
+  water:['#173642','#255161'],building:['#3e4850','#505c64']
  };
  const order=['urban','field','wood','green','water','stream','building','path','rail','service','street','collector','major','motorway'];
  const layers=Object.fromEntries(order.map(k=>[k,[]]));
@@ -931,28 +976,32 @@ function localBasemap(){
    }
    L.DomUtil.setPosition(cv,m.containerPointToLayerPoint([0,0]));
    const ctx=cv.getContext('2d');if(!ctx)return;
+   const dark=document.documentElement.dataset.theme!=='light',styles=dark?darkStyles:lightStyles;
    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size.x,size.y);
-   ctx.fillStyle='#e5e9e9';ctx.fillRect(0,0,size.x,size.y);
+   ctx.fillStyle=dark?'#131a20':'#e5e9e9';ctx.fillRect(0,0,size.x,size.y);
    const zoom=m.getZoom(),scale=2**zoom,origin=m.getPixelBounds().min;
    const X=x=>x*scale-origin.x,Y=y=>y*scale-origin.y;
    let l=X(topLeft[0]),t=Y(topLeft[1]),r=X(bottomRight[0]),b=Y(bottomRight[1]);
    ctx.save();ctx.beginPath();ctx.rect(l,t,r-l,b-t);ctx.clip();
-   ctx.fillStyle='#f6f3eb';ctx.fillRect(l,t,r-l,b-t);
+   ctx.fillStyle=dark?'#202830':'#f6f3eb';ctx.fillRect(l,t,r-l,b-t);
    const visible=f=>X(f.maxX)>-25&&X(f.minX)<size.x+25&&Y(f.maxY)>-25&&Y(f.minY)<size.y+25;
    function trace(f,close=false){ctx.beginPath();for(const path of f.paths){ctx.moveTo(X(path[0]),Y(path[1]));for(let i=2;i<path.length;i+=2)ctx.lineTo(X(path[i]),Y(path[i+1]));if(close)ctx.closePath()}}
    const drawArea=k=>{const [fill,stroke]=styles[k];ctx.fillStyle=fill;ctx.strokeStyle=stroke||fill;ctx.lineWidth=.6;for(const f of layers[k])if(visible(f)){trace(f,true);ctx.fill('evenodd');if(stroke&&zoom>=15)ctx.stroke()}};
    for(const k of ['urban','field','wood','green','water'])drawArea(k);
    ctx.lineJoin='round';ctx.lineCap='round';
    function lines(k,width,color,dash=[]){ctx.lineWidth=width;ctx.strokeStyle=color;ctx.setLineDash(dash);for(const f of layers[k])if(visible(f)){trace(f);ctx.stroke()}ctx.setLineDash([])}
-   lines('stream',zoom>=15?1.8:1,'#98c9de');
+   lines('stream',zoom>=15?1.8:1,dark?'#39728b':'#98c9de');
    if(zoom>=15)drawArea('building');
    const scaleRoad=Math.max(.65,Math.min(2.2,2**((zoom-15)*.38)));
-   if(zoom>=14)lines('path',1.25*scaleRoad,'#abb5a9',[3,3]);
-   lines('rail',3*scaleRoad,'#9b9b99');lines('rail',1.4*scaleRoad,'#fff',[4,4]);
-   for(const [k,w,border,fill] of [
+   if(zoom>=14)lines('path',1.25*scaleRoad,dark?'#688579':'#abb5a9',[3,3]);
+   lines('rail',3*scaleRoad,dark?'#87949a':'#9b9b99');lines('rail',1.4*scaleRoad,dark?'#252d33':'#fff',[4,4]);
+   for(const [k,w,border,fill] of (dark?[
+    ['service',2.2,'#303a43','#414c55'],['street',4,'#35424c','#56636d'],['collector',5,'#394651','#64727c'],
+    ['major',7,'#705a3b','#a58b5d'],['motorway',9,'#806442','#bf9a61']
+   ]:[
     ['service',2.2,'#dcd7ca','#fff'],['street',4,'#c9c4b8','#fff'],['collector',5,'#c6c1b4','#fff'],
     ['major',7,'#c6bda8','#fff6cb'],['motorway',9,'#c6ae88','#ffe5a7']
-   ]){
+   ])){
     if(k==='service'&&zoom<14)continue;
     lines(k,(w+1.5)*scaleRoad,border);lines(k,w*scaleRoad,fill);
    }
@@ -975,12 +1024,12 @@ function localBasemap(){
      const c=candidate(f);if(!c)continue;
      const w=ctx.measureText(f.name).width+8,rect=[c.x-w/2,c.y-8,c.x+w/2,c.y+8];
      if(rect[0]<0||rect[2]>size.x||labels.some(a=>rect[0]<a[2]&&rect[2]>a[0]&&rect[1]<a[3]&&rect[3]>a[1]))continue;
-     labels.push(rect);used.add(f.name);ctx.lineWidth=3.5;ctx.strokeStyle='#fffef8';ctx.fillStyle='#52606a';ctx.strokeText(f.name,c.x,c.y);ctx.fillText(f.name,c.x,c.y);
+     labels.push(rect);used.add(f.name);ctx.lineWidth=3.5;ctx.strokeStyle=dark?'#202830':'#fffef8';ctx.fillStyle=dark?'#dce6eb':'#52606a';ctx.strokeText(f.name,c.x,c.y);ctx.fillText(f.name,c.x,c.y);
     }
    }
    ctx.restore();
    if(r<0||b<0||l>size.x||t>size.y){
-    ctx.fillStyle='#60717d';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('Paikallisen kartan alueen ulkopuolella',size.x/2,size.y/2);
+    ctx.fillStyle=dark?'#aab8c2':'#60717d';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('Paikallisen kartan alueen ulkopuolella',size.x/2,size.y/2);
    }
   }
  });
@@ -1021,9 +1070,10 @@ function redrawMarkers(){
  const groups=new Map();
  for(const p of catalog){if(!p.point||!matching(p))continue;let key=p.point.lat.toFixed(5)+','+p.point.lon.toFixed(5);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);}
  for(const g of groups.values()){
-  const p=g[0], multi=g.length>1;
-  const approx=g.every(x=>x.point.approx),mixed=!approx&&g.some(x=>x.point.approx);
-  const icon=L.divIcon({className:'history-marker',html:'<span class="history-dot'+(multi?' multi':'')+(approx?' approx':mixed?' mixed':'')+'">'+(multi?g.length:'')+'</span>',iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-17]});
+  const p=g[0];
+  const storyUrls=new Set(g.flatMap(x=>x.links.length?x.links.map(y=>y.link):[searchLink(x)]));
+  const multiple=storyUrls.size>1;
+  const icon=L.divIcon({className:'history-marker',html:'<span class="history-dot'+(multiple?' multiple':'')+'" aria-hidden="true"></span>',iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-17]});
   const m=L.marker([p.point.lat,p.point.lon],{pane:'historyPane',icon,title:g.map(x=>x.address).join(' / '),alt:g.map(x=>x.address).join(' / '),keyboard:true,riseOnHover:true}).addTo(layer);
   m.bindTooltip(g.map(x=>x.address).join(' / '),{direction:'top',offset:[0,-14]});
   // A single story opens in a new tab; grouped addresses or several stories use a popup.
@@ -1113,6 +1163,22 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){setMenu(f
 
 $('closeSearch').onclick=()=>setPanel(false);
 let localLayer,onlineLayer=null,baseToken=0,onlineLoad=null;
+function darkMode(){return document.documentElement.dataset.theme!=='light'}
+function updateThemeButton(){
+ const dark=darkMode();
+ $('themeToggle').textContent=dark?'☀ Vaalea tila':'☾ Tumma tila';
+ $('themeToggle').setAttribute('aria-pressed',String(dark));
+ $('themeColor').setAttribute('content',dark?'#161c22':'#f2f6f7');
+}
+function setTheme(dark){
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ try{localStorage.setItem('nummela-historia-theme',dark?'dark':'light')}catch{}
+ updateThemeButton();
+ if(localLayer)localLayer._paint();
+ if($('baseSelect').value==='online')setBase('online');
+}
+updateThemeButton();
+$('themeToggle').onclick=()=>setTheme(!darkMode());
 function script(src){
  return new Promise((resolve,reject)=>{
   const s=document.createElement('script');s.src=src;s.onload=()=>{clearTimeout(timer);resolve()};s.onerror=()=>{clearTimeout(timer);reject(new Error('Karttakirjaston lataus epäonnistui'))};
@@ -1146,7 +1212,7 @@ async function setBase(value){
  try{
   await loadOnline();if(token!==baseToken)return;
   if(window.maplibregl?.supported&&!window.maplibregl.supported())throw Error('WebGL ei ole käytettävissä');
-  onlineLayer=L.maplibreGL({style:'https://tiles.openfreemap.org/styles/liberty',attribution:'OpenFreeMap © OpenMapTiles © OpenStreetMap contributors',interactive:false,pane:'onlineBasemapPane'}).addTo(map);
+  onlineLayer=L.maplibreGL({style:'https://tiles.openfreemap.org/styles/'+(darkMode()?'dark':'liberty'),attribution:'OpenFreeMap © OpenMapTiles © OpenStreetMap contributors',interactive:false,pane:'onlineBasemapPane'}).addTo(map);
   const gl=onlineLayer.getMaplibreMap?.()||onlineLayer._glMap;
   timeout=setTimeout(fallback,13000);
   if(!gl)throw Error('Verkkokarttaa ei saatu käynnistettyä');
